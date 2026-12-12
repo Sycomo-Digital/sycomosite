@@ -46,7 +46,8 @@ src/
   components/     # blocchi del sito (grafica, anagrafe, moduli)
   lib/sito.ts     # nome, email, URL base — importato ovunque per i dati di sito
 e2e/              # suite e2e CDP (Chrome DevTools Protocol, nessun framework)
-public/           # immagini (screenshots, mockup)
+public/           # immagini del portfolio usate dall'album
+design/mockup/    # mockup di riferimento, non finiscono nel sito
 ```
 
 ## e2e test
