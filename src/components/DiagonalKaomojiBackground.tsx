@@ -85,7 +85,14 @@ export default function DiagonalKaomojiBackground({
   const containerRef = useRef<HTMLDivElement>(null);
   const tracksLayerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => whileMatching(`${VISIBLE} and (prefers-reduced-motion: no-preference)`, () => {
+  // Il fondo resta nascosto finché la geometria non è quella reale: così
+  // le tracce non fanno in tempo a spostarsi sulla pagina già visibile.
+  // Finché non è pronto i nastri non esistono proprio: prima erano già nel
+  // DOM ma invisibili (opacità 0, altezza 0), e sui telefoni — dove lo
+  // sfondo non compare mai — restavano oltre duemila nodi a vuoto.
+  const [pronto, setPronto] = useState(false);
+
+  useEffect(() => !pronto ? undefined : whileMatching(`${VISIBLE} and (prefers-reduced-motion: no-preference)`, () => {
     const layer = tracksLayerRef.current;
     const sfondo = containerRef.current;
     if (!layer || !sfondo?.parentElement) return;
@@ -227,11 +234,7 @@ export default function DiagonalKaomojiBackground({
         glyph.style.removeProperty("color");
       }
     };
-  }), []);
-
-  // Il fondo resta nascosto finché la geometria non è quella reale: così
-  // le tracce non fanno in tempo a spostarsi sulla pagina già visibile.
-  const [pronto, setPronto] = useState(false);
+  }), [pronto]);
 
   // SSR initial baseline: exact deterministic defaults
   const [geometry, setGeometry] = useState<GeometryState>(() => {
@@ -424,7 +427,7 @@ export default function DiagonalKaomojiBackground({
       aria-hidden="true"
     >
       <div ref={tracksLayerRef} className="absolute inset-0">
-        {tracks.map((track) => (
+        {pronto && tracks.map((track) => (
           <div
             key={track.id}
             className={`absolute pointer-events-none select-none flex items-center font-mono font-bold whitespace-nowrap overflow-visible ${track.template.heightClass} ${track.template.sizeClass} ${track.template.colorClass}`}

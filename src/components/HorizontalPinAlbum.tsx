@@ -54,6 +54,12 @@ function ScattiScheda({ immagini, alt }: { immagini: string[]; alt: string }) {
           src={immagine}
           alt={i === indice ? alt : ""}
           draggable={false}
+          /* Pigre insieme: stanno sovrapposte, quindi entrano in vista nello
+             stesso momento e il cambio resta immediato. Senza, React le
+             precaricava all'avvio in concorrenza con font e CSS — e anche
+             sul telefono, dove questa giostra non si vede nemmeno. */
+          loading="lazy"
+          decoding="async"
         />
       ))}
 
@@ -752,7 +758,7 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
                           ) : s.src ? (
                             /* Il sito vero al posto del finto browser */
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img className="alb-card-shot" src={s.src} alt={s.alt} />
+                            <img className="alb-card-shot" src={s.src} alt={s.alt} loading="lazy" decoding="async" />
                           ) : (
                           /* Digital Browser / App Mockup */
                           <div className="alb-preview-device alb-preview-device--digital">
