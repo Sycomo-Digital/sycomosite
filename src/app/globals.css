@@ -5057,3 +5057,73 @@ body::after {
 .alb-m-card-cta:hover .hero-action__text {
   transform: translateX(6px);
 }
+
+/* ── Versione leggera: senza accelerazione hardware ──────────────────
+   La classe la mette lo script in testa alla pagina (src/lib/senzaGpu.ts)
+   solo quando il browser disegna con il processore, o quando la pagina
+   resta sotto i 20 fotogrammi al secondo. Chi ha la GPU non la vede
+   mai: tutto quello che segue vale soltanto lì.
+
+   Si tolgono gli effetti che, senza scheda video, si ricalcolano a ogni
+   fotogramma — e si tengono forme, colori e impaginazione. */
+
+/* Il vetro smerigliato è l'effetto più caro: lo sfocato di quello che sta
+   dietro va rifatto a ogni movimento sotto la lastra. */
+:root.senza-gpu *,
+:root.senza-gpu *::before,
+:root.senza-gpu *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Dove il vetro serviva anche alla lettura (il testo bianco sopra le
+   lastre chiare) il velo diventa più denso, così le righe restano
+   leggibili senza l'inversione di quello che passa sotto. */
+:root.senza-gpu .duo-col,
+:root.senza-gpu .faq-elenco {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--red-deep) 86%, transparent) 0%,
+    color-mix(in srgb, var(--red-deep) 90%, transparent) 45%,
+    color-mix(in srgb, var(--red-deep) 94%, transparent) 100%
+  );
+}
+:root.senza-gpu .cnt-altra {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lift) 90%, transparent) 0%,
+    color-mix(in srgb, var(--lift) 86%, transparent) 45%,
+    color-mix(in srgb, var(--lift) 82%, transparent) 100%
+  );
+}
+
+/* La grana è uno strato in fusione grande quanto lo schermo, sopra tutto:
+   senza GPU costa un passaggio in più per ogni fotogramma. */
+:root.senza-gpu body::after {
+  display: none;
+}
+
+/* Le figure restano al loro posto, ferme: la deriva e il respiro
+   ridisegnerebbero di continuo le lastre e tutto ciò che ci sta sopra. */
+:root.senza-gpu .hero-art--red,
+:root.senza-gpu .rosso-blend--servizi,
+:root.senza-gpu .faq-blend {
+  animation: none !important;
+}
+:root.senza-gpu .pa > span {
+  animation: none !important;
+  opacity: 1;
+}
+
+/* Sfondo dei kaomoji: i nastri si fermano e i simboli restano netti.
+   Lo sfocato vicino ai testi lo calcola uno script, che qui si spegne. */
+:root.senza-gpu .animate-marquee-forward,
+:root.senza-gpu .animate-marquee-reverse {
+  animation-play-state: paused !important;
+  will-change: auto;
+}
+:root.senza-gpu [data-kaomoji] {
+  filter: none !important;
+  color: #e12c1a !important;
+  transition: none !important;
+}

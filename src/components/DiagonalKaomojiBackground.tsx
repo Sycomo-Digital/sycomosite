@@ -116,6 +116,17 @@ export default function DiagonalKaomojiBackground({
 
     const updateBlur = () => {
       if (!inVista || document.hidden) return;
+      /* Versione leggera (src/lib/senzaGpu.ts): niente sfocato, e niente
+         misure di layout a ogni giro. Il CSS tiene già i glifi netti;
+         qui si tolgono anche gli stili lasciati dai giri precedenti. */
+      if (document.documentElement.classList.contains("senza-gpu")) {
+        for (const glyph of stiliApplicati.keys()) {
+          glyph.style.removeProperty("filter");
+          glyph.style.removeProperty("color");
+        }
+        stiliApplicati.clear();
+        return;
+      }
       const right = window.innerWidth + reach;
       const bottom = window.innerHeight + reach;
       const glyphRects: { glyph: HTMLElement; rect: DOMRect }[] = [];

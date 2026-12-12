@@ -5,6 +5,7 @@ import IntroCurtain from "@/components/IntroCurtain";
 import PausaMassa from "@/components/PausaMassa";
 import ScorrimentoFluido from "@/components/ScorrimentoFluido";
 import { BASE_PATH, SITO, NOME, DESCRIZIONE, DESCRIZIONE_BREVE, urlSito } from "@/lib/sito";
+import { SCRIPT_SENZA_GPU } from "@/lib/senzaGpu";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -113,7 +114,15 @@ export default function RootLayout({
     <html
       lang="it"
       className={`${manrope.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      /* lo script qui sotto può aggiungere la classe `senza-gpu` prima che
+         React arrivi: è voluto, non una discrepanza da segnalare */
+      suppressHydrationWarning
     >
+      <head>
+        {/* Deve girare prima del primo disegno: per questo è in linea e
+            non passa da next/script. Vedi src/lib/senzaGpu.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_SENZA_GPU }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <IntroCurtain />
         <PausaMassa />

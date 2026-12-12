@@ -87,6 +87,17 @@ export default function ScorrimentoFluido() {
         "[data-scorre-da-solo]"
       );
       if (dentro) return;
+      /* Senza accelerazione hardware ogni passo dell'inerzia è un
+         ridisegno completo della pagina fatto dal processore: meglio lo
+         scorrimento nativo, che il browser ottimizza da sé. La classe può
+         arrivare anche a pagina avviata, quindi si guarda a ogni gesto. */
+      if (document.documentElement.classList.contains("senza-gpu")) {
+        if (inCorsa) {
+          cancelAnimationFrame(frame);
+          inCorsa = false;
+        }
+        return;
+      }
 
       e.preventDefault();
       arrivo = Math.min(massimo, Math.max(0, arrivo + e.deltaY));
