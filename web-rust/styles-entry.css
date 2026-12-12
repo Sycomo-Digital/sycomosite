@@ -1,0 +1,10 @@
+/* Il foglio del sito, preso intero dall'originale: la traduzione in Rust
+   non cambia una regola, quindi l'aspetto resta per costruzione. Qui sopra
+   si aggiungono i caratteri (prima li forniva next/font) e si dice a
+   Tailwind dove guardare per le classi di servizio, che ora vivono nel
+   codice Rust invece che nei file TSX. */
+@import "./fonts.css";
+@import "../src/app/globals.css";
+
+@source "./src/**/*.rs";
+@source "./index.html";

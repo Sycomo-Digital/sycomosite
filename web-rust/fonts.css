@@ -1,0 +1,9 @@
+/* I caratteri arrivano da Google Fonts (Manrope, Geist, Geist Mono), gli
+   stessi tre che usava next/font. Qui si registrano i nomi delle famiglie
+   nelle variabili che globals.css già legge, così il resto del foglio non
+   cambia di una riga. */
+:root {
+  --font-manrope: "Manrope";
+  --font-geist-sans: "Geist";
+  --font-geist-mono: "Geist Mono";
+}

@@ -2141,6 +2141,10 @@ body::after {
   }
   .duo-servizio {
     min-height: 250px;
+    /* Sul telefono la scheda è alta quanto il suo contenuto, quindi il
+       testo arrivava a filo dei filetti: qui si scava l'aria che serve,
+       sopra e sotto, senza toccare la versione da schermo grande. */
+    padding: clamp(26px, 5vh, 44px) 0;
   }
   .duo-servizio__testo h3 {
     font-size: clamp(30px, 8vw, 48px);
