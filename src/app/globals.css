@@ -5115,8 +5115,9 @@ body::after {
   opacity: 1;
 }
 
-/* Sfondo dei kaomoji: i nastri si fermano e i simboli restano netti.
-   Lo sfocato vicino ai testi lo calcola uno script, che qui si spegne. */
+/* Sfondo dei kaomoji: i nastri si fermano e niente sfocato. Vicino ai
+   testi i simboli si schiariscono soltanto (lo decide lo script in
+   DiagonalKaomojiBackground), così le parole restano leggibili. */
 :root.senza-gpu .animate-marquee-forward,
 :root.senza-gpu .animate-marquee-reverse {
   animation-play-state: paused !important;
@@ -5124,6 +5125,5 @@ body::after {
 }
 :root.senza-gpu [data-kaomoji] {
   filter: none !important;
-  color: #e12c1a !important;
   transition: none !important;
 }

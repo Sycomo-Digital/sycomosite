@@ -116,17 +116,6 @@ export default function DiagonalKaomojiBackground({
 
     const updateBlur = () => {
       if (!inVista || document.hidden) return;
-      /* Versione leggera (src/lib/senzaGpu.ts): niente sfocato, e niente
-         misure di layout a ogni giro. Il CSS tiene già i glifi netti;
-         qui si tolgono anche gli stili lasciati dai giri precedenti. */
-      if (document.documentElement.classList.contains("senza-gpu")) {
-        for (const glyph of stiliApplicati.keys()) {
-          glyph.style.removeProperty("filter");
-          glyph.style.removeProperty("color");
-        }
-        stiliApplicati.clear();
-        return;
-      }
       const right = window.innerWidth + reach;
       const bottom = window.innerHeight + reach;
       const glyphRects: { glyph: HTMLElement; rect: DOMRect }[] = [];
@@ -186,10 +175,17 @@ export default function DiagonalKaomojiBackground({
         // Una curva percettiva rende il blur visibile già in avvicinamento,
         // invece di concentrare quasi tutto l'effetto sull'ultimo tratto.
         const easedProximity = Math.pow(proximity, 0.68);
-        const blur = easedProximity * 32;
+        /* Versione leggera (src/lib/senzaGpu.ts): lo sfocato, senza GPU,
+           costa un ridisegno pesante per ogni glifo. Lì resta solo la
+           schiaritura, più decisa — fino a un velo appena rosato sopra
+           le parole — perché da sola deve bastare a far leggere il testo.
+           Cambiare un colore costa pochissimo anche al processore. */
+        const leggera = document.documentElement.classList.contains("senza-gpu");
+        const blur = leggera ? 0 : easedProximity * 32;
         const filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "none";
+        const schiarisci = leggera ? 0.88 : 0.5;
         const color = easedProximity > 0.01
-          ? `color-mix(in srgb, #e12c1a ${Math.round((1 - easedProximity * 0.5) * 100)}%, #f7f4ed)`
+          ? `color-mix(in srgb, #e12c1a ${Math.round((1 - easedProximity * schiarisci) * 100)}%, #f7f4ed)`
           : "#e12c1a";
         const previous = stiliApplicati.get(glyph);
         if (previous?.filter === filter && previous.color === color) continue;
