@@ -218,6 +218,9 @@ export default function CheComputer({
 
       {mostraAzioni && (
         <div className="uso-azioni" style={{ "--ritardo-azioni": ritardoAzioni } as React.CSSProperties}>
+          {/* Il primo invito porta dritto al modulo: chi ha già deciso non
+              deve attraversare tutta la pagina per scriverci. */}
+          <HeroAction className="hero-action--parliamone" href="#contatti" label="Parliamone" />
           <HeroAction href="#servizi" label="Servizi" />
           <HeroAction
             className="hero-action--lavori-desktop"

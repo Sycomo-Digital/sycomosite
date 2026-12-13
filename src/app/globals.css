@@ -4827,6 +4827,10 @@ body::after {
   .hero-action--lavori-mobile {
     min-width: 190px;
   }
+  /* parola più lunga di "Servizi": a 120px la freccia ci finiva sopra */
+  .hero-action--parliamone {
+    min-width: 150px;
+  }
   .hero-action--lavori-desktop {
     display: none;
   }

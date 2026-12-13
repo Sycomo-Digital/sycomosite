@@ -45,7 +45,7 @@ export const FAQ_DIGITAL: VoceFaq[] = [
   {
     domanda: "Quanto costa realizzare un sito web o un'app?",
     risposta:
-      "Un sito vetrina veloce e scritto su misura parte da 390€ una tantum (oppure 0€ di avvio se inserito nel nostro piano mensile). Una Web App interattiva parte da 950€, mentre un'app mobile completa per iOS e Android pubblicata sugli store parte da 1.800€. Prima di iniziare avete sempre un preventivo fisso, senza sorprese a metà lavoro.",
+      "Un sito vetrina veloce e scritto su misura parte da 290€ una tantum (oppure 0€ di avvio se inserito nel nostro piano mensile). Una Web App interattiva parte da 950€, mentre un'app mobile completa per iOS e Android pubblicata sugli store parte da 1.800€. Prima di iniziare avete sempre un preventivo fisso, senza sorprese a metà lavoro.",
   },
   {
     domanda: "Come funziona il piano mensile 'Zero Pensieri'?",

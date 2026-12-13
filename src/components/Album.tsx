@@ -118,7 +118,9 @@ export const SCATTI_DIGITAL: Scatto[] = [
     anno: "2024",
     ruolo: "Design UI/UX, Sviluppo Fullstack & SEO Locale",
     stato: "In Produzione · Attivo",
-    metriche: ["< 0.4s Caricamento", "+140% Contatti dal Sito", "100/100 Google Lighthouse"],
+    /* Solo ciò che il sito fa, verificabile aprendolo: niente risultati
+       in percentuale che non abbiamo misurato. */
+    metriche: ["Pensato per il Telefono", "WhatsApp con Messaggio Pronto", "Indirizzo e Orari in Primo Piano"],
     specifiche: [
       "Next.js App Router & React 19",
       "Integrazione WhatsApp Diretta",
@@ -158,7 +160,9 @@ export const SCATTI_DIGITAL: Scatto[] = [
     anno: "2024",
     ruolo: "Design di Esperienza & Frontend Interattivo",
     stato: "Showcase Dal Vivo",
-    metriche: ["0.2s Apertura QR Istantanea", "Filtro Allergeni Real-time", "+32% Ordini al Tavolo"],
+    /* È una demo: nessun cliente, quindi nessun risultato da vantare.
+       Si elenca solo quello che fa. */
+    metriche: ["Apertura da QR Code", "Filtro Allergeni", "Comande su WhatsApp"],
     specifiche: [
       "Progressive Web App Installabile",
       "Micro-interazioni 60fps",
@@ -178,7 +182,7 @@ export const SCATTI_DIGITAL: Scatto[] = [
     anno: "2024",
     ruolo: "UI Liquid Glass & Logica Calendario",
     stato: "Showcase Dal Vivo",
-    metriche: ["3 Passaggi per Prenotare", "-65% Telefonate Perse", "Sincronizzazione Google"],
+    metriche: ["3 Passaggi per Prenotare", "Promemoria Automatici", "Sincronizzazione Google"],
     specifiche: [
       "Design System Liquid Glass",
       "Slot Orari Dinamici",
