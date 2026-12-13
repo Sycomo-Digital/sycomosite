@@ -17,8 +17,11 @@
  *    quello "senza ripieghi" no, il disegno è software. Il nome del
  *    renderer (SwiftShader, llvmpipe, Microsoft Basic Render Driver…)
  *    conferma i casi in cui il browser non rifiuta.
- *    Se WebGL manca del tutto non si conclude niente: può essere solo
- *    disattivato per scelta, con la GPU al suo posto.
+ *    Se WebGL manca del tutto, la GPU non c'è: le versioni recenti di
+ *    Chrome ed Edge, con "Usa accelerazione grafica" spento, non offrono
+ *    più WebGL via software, e il contesto semplicemente non nasce.
+ *    (Chi ha spento WebGL per scelta con la GPU al suo posto è un caso
+ *    raro, e per lui la versione leggera resta comunque corretta.)
  * 2. Rete di sicurezza: finita l'intro, si contano i fotogrammi per due
  *    secondi. Se la pagina resta sotto i 20 al secondo — GPU assente,
  *    oppure presente ma troppo debole — si passa comunque alla versione
@@ -26,12 +29,17 @@
  *    quindi lo scambio dovuto alla prima prova non si vede.
  *
  * L'esito resta per la sessione, così le pagine successive non rifanno le
- * misure. Per provarla a mano: `?gpu=no` forza la versione leggera,
- * `?gpu=si` la esclude.
+ * misure. Si salva solo l'esito "leggera" (o la scelta fatta a mano):
+ * un "va tutto bene" dato dalla sola misura dei fotogrammi non si salva,
+ * perché quella misura non vede il costo del disegno dei pixel e poteva
+ * tenere fuori, per tutta la sessione, proprio chi la GPU non ce l'ha.
+ * Per provarla a mano: `?gpu=no` forza la versione leggera, `?gpu=si`
+ * la esclude.
  */
 const SCRIPT = `(function () {
   var d = document.documentElement;
-  var CHIAVE = "sycomo-senza-gpu";
+  /* v2: la prima versione salvava anche i "va tutto bene" sbagliati */
+  var CHIAVE = "sycomo-senza-gpu-v2";
   function leggera(motivo) {
     if (d.classList.contains("senza-gpu")) return;
     d.classList.add("senza-gpu");
@@ -62,10 +70,13 @@ const SCRIPT = `(function () {
         var perdi2 = vero.getExtension("WEBGL_lose_context");
         if (perdi2) perdi2.loseContext();
       }
-      if (!vero || /swiftshader|llvmpipe|softpipe|basic render|software|lavapipe/i.test(nome)) {
+      if (!vero || /swiftshader|llvmpipe|softpipe|basic render|software|lavapipe|warp/i.test(nome)) {
         leggera("rendering-software");
         return;
       }
+    } else {
+      leggera("webgl-assente");
+      return;
     }
 
     /* Rete di sicurezza: misura dopo il sipario. Il browser rallenta
@@ -99,8 +110,6 @@ const SCRIPT = `(function () {
         if (mediana > 50) {
           if (++lente >= 2) leggera("fotogrammi-lenti");
           else setTimeout(misura, 1000);
-        } else {
-          try { sessionStorage.setItem(CHIAVE, "0"); } catch (e) {}
         }
       };
       requestAnimationFrame(passo);
