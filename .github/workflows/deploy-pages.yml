@@ -20,7 +20,7 @@ jobs:
     env:
       GITHUB_PAGES: "true"
       NEXT_PUBLIC_BASE_PATH: /sycomosite
-      NEXT_PUBLIC_SITE_URL: https://shadymui.github.io/sycomosite
+      NEXT_PUBLIC_SITE_URL: https://sycomo-digital.github.io/sycomosite
       NEXT_PUBLIC_WHATSAPP: ${{ vars.NEXT_PUBLIC_WHATSAPP }}
       NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_SERVICE_ID }}
       NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY }}
