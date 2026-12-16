@@ -4811,6 +4811,15 @@ body::after {
   display: none;
 }
 
+/* Il pulsante passa con `transition: all`: la visibilità erediterà la
+   sparizione della domanda, ma verrebbe interpolata come le altre
+   proprietà e i pulsanti resterebbero disegnati per 0,6s sopra le
+   sezioni che scorrono. Si spengono di netto, pezzi interni compresi. */
+.uso.invisible .hero-action,
+.uso.invisible .hero-action * {
+  transition: none;
+}
+
 @media (max-width: 860px) {
   .uso-azioni {
     width: min(86vw, 400px);
