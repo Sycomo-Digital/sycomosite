@@ -2221,13 +2221,13 @@ body::after {
   position: sticky;
   top: 0;
   width: 100%;
-  /* La tappa dell'album dura due schermate: la vista resta ferma per
-     una schermata intera di scorrimento, così il rosso delle domande
-     non arriva con un solo scatto della rotella. Il minimo in pixel
+  /* La tappa dell'album dura circa tre quarti di schermata in più:
+     la vista resta ferma un momento, senza obbligare ad attraversare
+     una schermata intera di vuoto prima del rosso. Il minimo in pixel
      tiene la stessa lunghezza anche quando la pagina è ingrandita. */
-  height: 200vh;
-  height: 200dvh;
-  min-height: 1600px;
+  height: 170vh;
+  height: 170dvh;
+  min-height: 1350px;
   z-index: 32;
   outline: none;
   padding: 1.5rem 0;
