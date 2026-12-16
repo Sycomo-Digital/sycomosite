@@ -1856,9 +1856,8 @@ body::after {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 170vh;
-  height: 170dvh;
-  min-height: 1350px;
+  height: calc(100vh + var(--alb-extra, 0px));
+  height: calc(100dvh + var(--alb-extra, 0px));
   z-index: 32;
   outline: none;
   padding: 1.5rem 0;

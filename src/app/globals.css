@@ -2221,13 +2221,12 @@ body::after {
   position: sticky;
   top: 0;
   width: 100%;
-  /* La tappa dell'album dura circa tre quarti di schermata in più:
-     la vista resta ferma un momento, senza obbligare ad attraversare
-     una schermata intera di vuoto prima del rosso. Il minimo in pixel
-     tiene la stessa lunghezza anche quando la pagina è ingrandita. */
-  height: 170vh;
-  height: 170dvh;
-  min-height: 1350px;
+  /* La tappa dell'album si allunga quanto la pagina è ingrandita:
+     a zoom normale dura una schermata sola; l'extra lo scrive lo script
+     dell'album in `--alb-extra` (pixel), così il rosso arriva più tardi
+     solo quando serve davvero. */
+  height: calc(100vh + var(--alb-extra, 0px));
+  height: calc(100dvh + var(--alb-extra, 0px));
   z-index: 32;
   outline: none;
   padding: 1.5rem 0;

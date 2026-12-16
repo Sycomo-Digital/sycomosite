@@ -410,6 +410,32 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
     };
   }, [isDesktop, goToCard, updateMetrics]);
 
+  /* Quanto è ingrandita la pagina (zoom del browser): il contenuto si
+     restringe in pixel CSS mentre la finestra resta larga uguale, quindi
+     il rapporto fra i due dà lo zoom. Ogni 10% in più allunga la tappa
+     di 0,14 schermate, fino a una schermata in più: a zoom normale
+     l'album resta di una schermata, come prima. */
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || typeof window === "undefined") return;
+
+    const aggiorna = () => {
+      const rapporto = window.innerWidth > 0 ? window.outerWidth / window.innerWidth : 1;
+      /* Il bordo della finestra e la barra di scorrimento spostano il
+         rapporto di qualche punto percentuale: sotto il 5% si considera
+         pagina non ingrandita, il resto si arrotonda ai livelli dello
+         zoom (110%, 125%, 150%...). */
+      const grezzo = Math.min(2.5, rapporto);
+      const zoom = grezzo >= 1.05 ? Math.round(grezzo * 20) / 20 : 1;
+      const schermate = Math.min(1, Math.max(0, (zoom - 1) * 1.4));
+      track.style.setProperty("--alb-extra", `${Math.round(schermate * window.innerHeight)}px`);
+    };
+
+    aggiorna();
+    window.addEventListener("resize", aggiorna);
+    return () => window.removeEventListener("resize", aggiorna);
+  }, []);
+
   // Intercettazione due-dita orizzontale su trackpad / rotella orizzontale (solo desktop)
   useEffect(() => {
     if (!isDesktop) return;
