@@ -28,6 +28,13 @@ import { usePathname } from "next/navigation";
    senza che la pagina sembri inseguire il gesto in ritardo. */
 const AVVICINAMENTO = 0.075;
 
+/* Quando i progetti arrivano in cima allo schermo la pagina si ferma lì
+   per mezzo secondo: il titolo si legge prima di scorrere oltre. La
+   pausa vale solo sul desktop, dove l'album esiste come schermata
+   agganciata. */
+const SOSTA_PROGETTI_MS = 500;
+const SOGLIA_DESKTOP = 860;
+
 export default function ScorrimentoFluido() {
   const pathname = usePathname();
 
@@ -40,8 +47,16 @@ export default function ScorrimentoFluido() {
 
     const inerzia = !menoMovimento.matches && !tocco.matches;
     const footer = document.querySelector<HTMLElement>(".pie");
+    const album = document.querySelector<HTMLElement>(".alb-pin-track");
+    const faq = document.querySelector<HTMLElement>(".faq");
     let massimo = 0;
     let arrivo = window.scrollY;
+    /* Dove i progetti arrivano in cima allo schermo, in coordinate
+       documento. -1 vuol dire "nessuna pausa" (mobile o album assente). */
+    let sogliaProgetti = -1;
+    let inSosta = false;
+    let sostaDaAvviare = false;
+    let timerSosta = 0;
     /* La posizione viene tenuta QUI, con i decimali, e non riletta da
        window.scrollY: il browser la arrotonda al pixel, e sul finale —
        quando l'avanzamento per fotogramma scende sotto l'unità — la
@@ -60,6 +75,16 @@ export default function ScorrimentoFluido() {
          con la ventola che gira per niente. */
       const finita = Math.abs(arrivo - corrente) < 0.5;
       if (finita) corrente = arrivo;
+
+      /* Appena la pagina è arrivata ai progetti parte il conto alla
+         rovescia della sosta: la rotella resta ferma finché non scade. */
+      if (sostaDaAvviare && Math.abs(arrivo - corrente) < 2) {
+        sostaDaAvviare = false;
+        window.clearTimeout(timerSosta);
+        timerSosta = window.setTimeout(() => {
+          inSosta = false;
+        }, SOSTA_PROGETTI_MS);
+      }
 
       nostro = true;
       window.scrollTo(0, corrente);
@@ -100,7 +125,25 @@ export default function ScorrimentoFluido() {
       }
 
       e.preventDefault();
-      arrivo = Math.min(massimo, Math.max(0, arrivo + e.deltaY));
+      /* Durante la sosta la rotella non muove nulla: gli scatti di chi
+         continua a girare si perdono, e si riparte solo dopo. */
+      if (inSosta) return;
+
+      const scatto = Math.min(massimo, Math.max(0, arrivo + e.deltaY));
+      /* Scendendo, appena lo scatto supera l'inizio dei progetti il
+         bersaglio viene fermato lì e la rotella resta bloccata un attimo. */
+      if (
+        sogliaProgetti >= 0 &&
+        e.deltaY > 0 &&
+        arrivo < sogliaProgetti &&
+        scatto >= sogliaProgetti
+      ) {
+        arrivo = sogliaProgetti;
+        inSosta = true;
+        sostaDaAvviare = true;
+      } else {
+        arrivo = scatto;
+      }
       avvia();
     };
 
@@ -129,7 +172,20 @@ export default function ScorrimentoFluido() {
       massimo = Math.max(0, Math.min(fondo, fondoDocumento) - altezza);
       arrivo = Math.min(massimo, arrivo);
       corrente = Math.min(massimo, corrente);
+      aggiornaSogliaProgetti();
       onScroll();
+    };
+
+    /* L'inizio dell'album si ricava dal fondo: le domande che vengono dopo
+       scorrono normalmente, quindi la loro posizione nel documento si legge
+       sempre, anche mentre l'album è agganciato in cima. */
+    const aggiornaSogliaProgetti = () => {
+      if (!album || !faq || window.innerWidth < SOGLIA_DESKTOP || album.offsetHeight === 0) {
+        sogliaProgetti = -1;
+        return;
+      }
+      const cimaFaq = faq.getBoundingClientRect().top + window.scrollY;
+      sogliaProgetti = cimaFaq - album.offsetHeight;
     };
 
     const observer = new ResizeObserver(aggiornaLimite);
@@ -145,6 +201,7 @@ export default function ScorrimentoFluido() {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(timerSosta);
       observer.disconnect();
       document.fonts.removeEventListener("loadingdone", aggiornaLimite);
       window.removeEventListener("wheel", onWheel);
