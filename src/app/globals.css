@@ -1531,6 +1531,13 @@ body::after {
   align-content: center;
   padding: clamp(84px, 12vh, 120px) 6vw clamp(56px, 8vh, 110px);
 }
+/* Stessa lunghezza dell'album: la hero resta ferma un momento in più
+   prima che il rosso dei servizi salga a coprirla. */
+@media (min-width: 860px) {
+  .uso {
+    margin-bottom: var(--extra-sezione, 0px);
+  }
+}
 
 .uso-riga {
   position: relative;
@@ -2221,12 +2228,11 @@ body::after {
   position: sticky;
   top: 0;
   width: 100%;
-  /* La tappa dell'album si allunga quanto la pagina è ingrandita:
-     a zoom normale dura una schermata sola; l'extra lo scrive lo script
-     dell'album in `--alb-extra` (pixel), così il rosso arriva più tardi
-     solo quando serve davvero. */
-  height: calc(100vh + var(--alb-extra, 0px));
-  height: calc(100dvh + var(--alb-extra, 0px));
+  /* La tappa dell'album è lunga come le altre schermate piene: una
+     schermata più un piccolo extra che cresce con lo zoom. Il valore lo
+     scrive lo script in `--extra-sezione` (pixel) sulla radice. */
+  height: calc(100vh + var(--extra-sezione, 0px));
+  height: calc(100dvh + var(--extra-sezione, 0px));
   z-index: 32;
   outline: none;
   padding: 1.5rem 0;
@@ -3448,6 +3454,22 @@ body::after {
   box-shadow: 0 -24px 60px -10px rgba(0, 0, 0, 0.22);
   padding: 0;
 }
+/* Stessa lunghezza dell'album: il contenuto resta al centro dello spazio,
+   così la sezione dopo non spunta in basso prima del tempo. */
+@media (min-width: 860px) {
+  .faq {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh + var(--extra-sezione, 0px));
+    min-height: calc(100dvh + var(--extra-sezione, 0px));
+  }
+  .faq-blend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
 .faq::before {
   content: "";
   position: absolute;
@@ -3705,6 +3727,13 @@ body::after {
 .cnt > * {
   position: relative;
   z-index: 35;
+}
+/* Stessa lunghezza dell'album; la griglia centra già il contenuto. */
+@media (min-width: 860px) {
+  .cnt {
+    min-height: calc(100vh + var(--extra-sezione, 0px));
+    min-height: calc(100dvh + var(--extra-sezione, 0px));
+  }
 }
 
 

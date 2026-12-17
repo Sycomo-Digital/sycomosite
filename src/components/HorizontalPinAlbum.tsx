@@ -410,16 +410,17 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
     };
   }, [isDesktop, goToCard, updateMetrics]);
 
-  /* La tappa dell'album si allunga di poco per lasciare libera la sezione
-     prima che arrivi quella dopo: 0,15 schermate di base. In più, quando
-     la pagina è ingrandita, il contenuto si restringe in pixel CSS mentre
-     la finestra resta larga uguale, quindi il rapporto fra i due dà lo
-     zoom. Ogni 10% di zoom in più aggiunge 0,035 schermate, moltiplicate
-     per la risoluzione dello schermo (più grande lo schermo, più pixel
-     servono per far vedere il rosso dopo). */
+  /* Ogni schermata piena del sito (hero, album, domande, contatti) dura
+     0,15 schermate in più: resta ferma un momento prima che arrivi la
+     sezione dopo, senza farla sembrare lunga. In più, quando la pagina è
+     ingrandita, il contenuto si restringe in pixel CSS mentre la finestra
+     resta larga uguale, quindi il rapporto fra i due dà lo zoom. Ogni
+     10% di zoom in più aggiunge 0,035 schermate, moltiplicate per la
+     risoluzione dello schermo (più grande lo schermo, più pixel servono
+     per far vedere la sezione dopo). Il valore sta sulla radice così lo
+     leggono tutte le sezioni. */
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track || typeof window === "undefined") return;
+    if (typeof window === "undefined") return;
 
     const aggiorna = () => {
       const rapporto = window.innerWidth > 0 ? window.outerWidth / window.innerWidth : 1;
@@ -431,7 +432,10 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
       const zoom = grezzo >= 1.05 ? Math.round(grezzo * 20) / 20 : 1;
       const risoluzione = Math.max(0.8, Math.min(1.6, window.screen.height / 1080));
       const schermate = Math.min(0.75, 0.15 + Math.max(0, (zoom - 1) * 0.35 * risoluzione));
-      track.style.setProperty("--alb-extra", `${Math.round(schermate * window.innerHeight)}px`);
+      document.documentElement.style.setProperty(
+        "--extra-sezione",
+        `${Math.round(schermate * window.innerHeight)}px`
+      );
     };
 
     aggiorna();
