@@ -410,13 +410,13 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
     };
   }, [isDesktop, goToCard, updateMetrics]);
 
-  /* La tappa dell'album si allunga solo quando la pagina è ingrandita:
-     il contenuto si restringe in pixel CSS mentre la finestra resta larga
-     uguale, quindi il rapporto fra i due dà lo zoom. Ogni 10% di zoom in
-     più aggiunge 0,035 schermate, moltiplicate per la risoluzione dello
-     schermo (più grande lo schermo, più pixel servono per far vedere il
-     rosso dopo). A zoom normale l'extra è zero e l'album resta di una
-     schermata, come prima. */
+  /* La tappa dell'album si allunga di poco per lasciare libera la sezione
+     prima che arrivi quella dopo: 0,15 schermate di base. In più, quando
+     la pagina è ingrandita, il contenuto si restringe in pixel CSS mentre
+     la finestra resta larga uguale, quindi il rapporto fra i due dà lo
+     zoom. Ogni 10% di zoom in più aggiunge 0,035 schermate, moltiplicate
+     per la risoluzione dello schermo (più grande lo schermo, più pixel
+     servono per far vedere il rosso dopo). */
   useEffect(() => {
     const track = trackRef.current;
     if (!track || typeof window === "undefined") return;
@@ -430,7 +430,7 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
       const grezzo = Math.min(2.5, rapporto);
       const zoom = grezzo >= 1.05 ? Math.round(grezzo * 20) / 20 : 1;
       const risoluzione = Math.max(0.8, Math.min(1.6, window.screen.height / 1080));
-      const schermate = Math.min(0.6, Math.max(0, (zoom - 1) * 0.35 * risoluzione));
+      const schermate = Math.min(0.75, 0.15 + Math.max(0, (zoom - 1) * 0.35 * risoluzione));
       track.style.setProperty("--alb-extra", `${Math.round(schermate * window.innerHeight)}px`);
     };
 
