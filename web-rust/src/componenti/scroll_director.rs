@@ -56,14 +56,14 @@ pub fn ScrollDirector() -> impl IntoView {
                 let elemento = crate::utility::radice();
                 let stile = web_sys::HtmlElement::style(&elemento);
                 if immediato || meno_movimento() {
-                    let _ = stile.set_property("transition", "none");
+                    /* Salto senza volo: per un fotogramma le transizioni dei
+                       pezzi dell'apertura sono spente, così arrivano subito
+                       a destinazione. */
+                    let _ = elemento.class_list().add_1("salta-volo");
                     let _ = stile.set_property("--p", "1");
                     let _ = elemento.class_list().add_1("figs-on");
-                    /* Forza un fotogramma con il passaggio spento: senza,
-                       il browser fonderebbe le due scritture in una sola e
-                       l'apertura resterebbe animata. */
                     let _ = elemento.offset_height();
-                    let _ = stile.remove_property("transition");
+                    let _ = elemento.class_list().remove_1("salta-volo");
                 } else {
                     let _ = stile.set_property("--p", "1");
                     let _ = elemento.class_list().add_1("figs-on");

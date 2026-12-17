@@ -62,11 +62,13 @@ export default function ScrollDirector() {
       aperto = true;
 
       if (immediato || mediaReducedMotion.matches) {
-        root.style.setProperty("transition", "none");
+        /* Salto senza volo: per un fotogramma le transizioni dei pezzi
+           dell'apertura sono spente, così arrivano subito a destinazione. */
+        root.classList.add("salta-volo");
         root.style.setProperty("--p", "1");
         root.classList.add("figs-on");
         void root.offsetHeight;
-        root.style.removeProperty("transition");
+        root.classList.remove("salta-volo");
       } else {
         root.style.setProperty("--p", "1");
         root.classList.add("figs-on");

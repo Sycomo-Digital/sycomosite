@@ -286,13 +286,14 @@ html {
 }
 
 /* ══ PRIMA SCHERMATA ═════════════════════════════════════════════════════
-   Il logo comincia grande al centro e, mentre si scorre, vola in alto a
-   sinistra dentro la header. Tutto è funzione di --p (0 = fermo al centro,
-   1 = arrivato nella barra), che ScrollDirector aggiorna a ogni fotogramma.
+   Il logo comincia grande al centro e vola in alto a sinistra dentro la
+   header. Il volo parte quando la radice riceve la classe `figs-on`: ogni
+   pezzo ha una transizione su translate, scale o opacity, proprietà che il
+   browser muove senza ricalcolare lo stile di tutta la pagina a ogni
+   fotogramma (come succedeva animando una variabile CSS ereditata).
 
-   --p è registrata come <number>: senza, il browser la tratta come stringa
-   e i calc() qui sotto sarebbero invalidi finché non viene scritta la prima
-   volta. ─────────────────────────────────────────────────────────────── */
+   --p resta registrata come <number> e scritta da ScrollDirector per
+   compatibilità con i controlli esistenti. ───────────────────────────── */
 @property --p {
   syntax: "<number>";
   inherits: true;
@@ -321,8 +322,18 @@ html {
 }
 :root {
   --p: 0;
-  /* Il volo del logo: setoso, fluido e organico con inerzia naturale */
-  transition: --p 1.05s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Saltare il volo (apertura immediata): le transizioni spariscono per un
+   fotogramma, così lo stato finale viene applicato senza animazione. */
+:root.salta-volo .logo-fly,
+:root.salta-volo .site-header,
+:root.salta-volo .sotto-logo,
+:root.salta-volo .sotto-voce.sotto-voce--scivola,
+:root.salta-volo .massa,
+:root.salta-volo .chi-uno,
+:root.salta-volo .chi-due {
+  transition: none !important;
 }
 
 /* Apertura: il binario vuoto da 100vh è eliminato. Il contenuto introduttivo
@@ -351,9 +362,13 @@ html {
   background: var(--paper, #f7f4ed);
   border-bottom: 1px solid color-mix(in srgb, var(--hair) 65%, transparent);
   /* compare insieme al logo che ci sta entrando */
-  opacity: var(--p);
+  opacity: 0;
+  transition: opacity 1.05s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: opacity;
   pointer-events: none;
+}
+.figs-on .site-header {
+  opacity: 1;
 }
 
 /* ── il volo del logo ──
@@ -373,14 +388,19 @@ html {
   top: 50vh;
   font-size: clamp(84px, 19vw, 300px);
   transform-origin: top left;
-  translate:
-    calc(var(--p) * (22px - 8vw))
-    calc((1 - var(--p)) * -50% + var(--p) * (12px - 50vh));
-  scale: calc(1 - var(--p) * var(--logo-rimpicciolisci, 0.9));
+  translate: 0 -50%;
+  scale: 1;
+  transition:
+    translate 1.05s cubic-bezier(0.25, 1, 0.5, 1),
+    scale 1.05s cubic-bezier(0.25, 1, 0.5, 1);
   z-index: 50;
   pointer-events: none;
-  will-change: transform;
+  will-change: translate, scale;
   backface-visibility: hidden;
+}
+.figs-on .logo-fly {
+  translate: calc(22px - 8vw) calc(12px - 50vh);
+  scale: calc(1 - var(--logo-rimpicciolisci, 0.9));
 }
 
 /* ── I due richiami: sotto il marchio, poi nella barra ───────────────────
@@ -404,8 +424,10 @@ html {
   left: calc(100vw - 22px);
   top: 32px;
   translate:
-    calc(var(--p) * -100% + (1 - var(--p)) * (8vw - (100vw - 22px)))
-    calc(var(--p) * -50% + (1 - var(--p)) * (50vh + clamp(96px, 15vw, 240px) - 32px));
+    calc(8vw - (100vw - 22px))
+    calc(50vh + clamp(96px, 15vw, 240px) - 32px);
+  transition: translate 1.05s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: translate;
 
   /* Le due voci stanno SEMPRE in riga. L'aspetto incolonnato
      dell'apertura è ottenuto spostando la seconda sotto la prima (vedi
@@ -420,23 +442,35 @@ html {
   gap: var(--gap-x);
 }
 
+.figs-on .sotto-logo:not(.sotto-logo--barra) {
+  translate: -100% -50%;
+}
+
 /* La voce che scivola: in apertura sta sotto la prima e a filo con lei;
    arrivando nella barra torna al suo posto naturale, di fianco.
-   Il tragitto è una traslazione, quindi si interpola con --p come tutto
-   il resto del volo — nessuno scatto, nessun ricalcolo di impaginazione.
+   Il tragitto è una traslazione, quindi si interpola con una transizione
+   sua, insieme al colore e al filetto.
 
    --wa-w e --voce-h le scrive il componente misurando la prima voce:
    quanto sia larga la parola "whatsapp" il CSS non può saperlo. I valori
    di ripiego servono solo al primo fotogramma, prima che la misura
    arrivi. */
-.sotto-voce--scivola {
+.sotto-voce.sotto-voce--scivola {
   /* Riporta la voce sotto la prima, annullando il posto che le spetterebbe
      di fianco. Nessun rientro: i due richiami partono dallo stesso filo
      sinistro, con l'icona di WhatsApp incolonnata sulla "c" di contatti —
      è il bordo del blocco a fare da linea, non la prima lettera. */
   translate:
-    calc((var(--p) - 1) * (var(--wa-w, 130px) + var(--gap-x)))
-    calc((1 - var(--p)) * (var(--voce-h, 30px) + var(--gap-y)));
+    calc(-1 * (var(--wa-w, 130px) + var(--gap-x)))
+    calc(var(--voce-h, 30px) + var(--gap-y));
+  transition:
+    translate 1.05s cubic-bezier(0.25, 1, 0.5, 1),
+    color 0.25s ease,
+    border-color 0.35s ease;
+  will-change: translate;
+}
+.figs-on .sotto-voce.sotto-voce--scivola {
+  translate: 0 0;
 }
 
 .sotto-voce {
@@ -487,6 +521,8 @@ html {
   top: 32px; /* centro dei 64px della barra */
   margin-right: 22px; /* speculare al margine del logo dentro la barra */
   translate: 0 -50%;
+  transition: none;
+  will-change: auto;
   flex-direction: row;
   align-items: center;
 }
@@ -540,8 +576,8 @@ html {
     left: calc(100vw - 14px);
     top: 32px;
     translate:
-      calc(var(--p) * -100% + (1 - var(--p)) * (7vw - (100vw - 14px)))
-      calc(var(--p) * -50% + (1 - var(--p)) * (50vh + clamp(104px, 28vw, 200px) - 32px));
+      calc(7vw - (100vw - 14px))
+      calc(50vh + clamp(104px, 28vw, 200px) - 32px);
     /* Più staccati dal marchio che sul grande schermo: qui il lockup è
        centrato e sotto c'è tutta la schermata vuota, mentre i richiami
        gli stavano addosso come se fossero una terza riga del logo. */
@@ -601,8 +637,16 @@ html {
   height: auto;
   aspect-ratio: 100 / 82;
   /* entra scivolando dall'angolo; torna indietro se si risale */
-  translate: calc((1 - var(--p)) * -14%) calc((1 - var(--p)) * 16%);
-  opacity: calc(0.25 + var(--p) * 0.75);
+  translate: -14% 16%;
+  opacity: 0.25;
+  transition:
+    translate 1.05s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 1.05s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: translate, opacity;
+}
+.figs-on .massa {
+  translate: 0 0;
+  opacity: 1;
 }
 
 /* base condivisa delle lastre.
@@ -764,6 +808,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .massa {
     translate: 0 0;
+    opacity: 1;
     transition: none;
   }
   .hero-art--red,
@@ -804,7 +849,15 @@ html {
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.02;
-  opacity: calc((var(--p) - 0.55) / 0.45);
+  opacity: 0;
+  transition:
+    opacity 0.86s cubic-bezier(0.25, 1, 0.5, 1) 0.19s,
+    translate 0.86s cubic-bezier(0.25, 1, 0.5, 1) 0.19s;
+  will-change: opacity, translate;
+}
+.figs-on .chi-uno,
+.figs-on .chi-due {
+  opacity: 1;
 }
 
 /* IL PROBLEMA — in alto a sinistra, in inchiostro attenuato: è la
@@ -817,7 +870,10 @@ html {
   white-space: nowrap;
   font-size: clamp(30px, 7.1vw, 136px);
   color: var(--ink-soft);
-  translate: 0 calc((1 - var(--p)) * 30px);
+  translate: 0 30px;
+}
+.figs-on .chi-uno {
+  translate: 0 0;
 }
 
 /* LA RISPOSTA — in basso a destra, inchiostro pieno e corpo maggiore:
@@ -838,7 +894,10 @@ html {
   /* Il -50% è il centraggio sulla quota qui sopra; i 52px sono la salita
      d'ingresso, un filo più marcata di quella della prima frase così le
      due arrivano sfalsate invece che come un blocco unico. */
-  translate: 0 calc(-50% + (1 - var(--p)) * 52px);
+  translate: 0 calc(-50% + 52px);
+}
+.figs-on .chi-due {
+  translate: 0 -50%;
 }
 
 /* il punto del marchio è un quadrato, e chiude la seconda frase */
@@ -885,7 +944,10 @@ html {
        diagonale, ma qui le frasi sono impilate in una griglia, e quella
        risalita di mezza altezza la faceva salire sopra la prima — a tre
        righe si sovrapponevano del tutto. Resta la sola salita d'ingresso. */
-    translate: 0 calc((1 - var(--p)) * 52px);
+    translate: 0 52px;
+  }
+  .figs-on .chi-due {
+    translate: 0 0;
   }
 }
 
@@ -896,7 +958,41 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-fly,
+  .site-header,
+  .sotto-logo,
+  .sotto-voce.sotto-voce--scivola,
+  .massa,
+  .chi-uno,
+  .chi-due {
+    transition: none !important;
+  }
   .chi {
+    translate: 0 0;
+  }
+  .chi-uno,
+  .chi-due {
+    opacity: 1;
+  }
+  .chi-uno {
+    translate: 0 0;
+  }
+  .chi-due {
+    translate: 0 -50%;
+  }
+  .sotto-logo:not(.sotto-logo--barra) {
+    translate: -100% -50% !important;
+  }
+  .sotto-voce.sotto-voce--scivola {
+    translate: 0 0 !important;
+  }
+  .massa {
+    translate: 0 0 !important;
+    opacity: 1 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .chi-due {
     translate: 0 0;
   }
 }
