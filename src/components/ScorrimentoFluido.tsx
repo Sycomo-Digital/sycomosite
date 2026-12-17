@@ -29,10 +29,10 @@ import { usePathname } from "next/navigation";
 const AVVICINAMENTO = 0.075;
 
 /* Quando i progetti arrivano in cima allo schermo la pagina si ferma lì
-   per mezzo secondo: il titolo si legge prima di scorrere oltre. La
+   per 200 ms: il titolo si legge prima di scorrere oltre. La
    pausa vale solo sul desktop, dove l'album esiste come schermata
    agganciata. */
-const SOSTA_PROGETTI_MS = 500;
+const SOSTA_PROGETTI_MS = 200;
 const SOGLIA_DESKTOP = 860;
 
 export default function ScorrimentoFluido() {
