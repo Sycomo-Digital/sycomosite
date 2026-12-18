@@ -2321,6 +2321,9 @@ body::after {
    verticale della pagina. Parallasse multi-strato, liquid-glass,
    micro-interazioni 3D e rotaia di avanzamento. ──────────────────────── */
 .alb-pin-track {
+  /* Larghezza di una scheda: la usano .alb-card e lo spazio laterale del
+     nastro, così restano sempre d'accordo. */
+  --alb-card-larghezza: clamp(320px, 82vw, 1200px);
   position: sticky;
   top: 0;
   width: 100%;
@@ -2405,8 +2408,11 @@ body::after {
   display: flex;
   align-items: center;
   gap: clamp(24px, 3.6vw, 52px);
-  padding-left: clamp(24px, 5vw, 64px);
-  padding-right: clamp(48px, 10vw, 140px);
+  /* Ai due capi del nastro c'è metà della larghezza libera dello schermo:
+     così la prima e l'ultima scheda stanno al centro come quelle di mezzo,
+     anche su schermi molto larghi. */
+  padding-left: max(clamp(24px, 5vw, 64px), calc((100% - var(--alb-card-larghezza)) / 2));
+  padding-right: max(clamp(24px, 5vw, 64px), calc((100% - var(--alb-card-larghezza)) / 2));
   will-change: transform;
 }
 
@@ -2414,7 +2420,7 @@ body::after {
 .alb-card {
   position: relative;
   flex-shrink: 0;
-  width: clamp(320px, 82vw, 1200px);
+  width: var(--alb-card-larghezza, clamp(320px, 82vw, 1200px));
   height: clamp(400px, 72vh, 680px);
   border-radius: clamp(20px, 2.2vw, 32px);
   background: linear-gradient(
