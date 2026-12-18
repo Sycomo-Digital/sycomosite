@@ -29,10 +29,9 @@ import { usePathname } from "next/navigation";
 const AVVICINAMENTO = 0.075;
 
 /* Quando i progetti arrivano in cima allo schermo la pagina si ferma lì
-   per 50 ms: il titolo si legge prima di scorrere oltre. La
-   pausa vale solo sul desktop, dove l'album esiste come schermata
-   agganciata. */
-const SOSTA_PROGETTI_MS = 50;
+   per un fotogramma: una pausa minima. La pausa vale solo sul desktop,
+   dove l'album esiste come schermata agganciata. */
+const SOSTA_PROGETTI_MS = 16;
 const SOGLIA_DESKTOP = 860;
 
 export default function ScorrimentoFluido() {
@@ -55,7 +54,7 @@ export default function ScorrimentoFluido() {
        documento. -1 vuol dire "nessuna pausa" (mobile o album assente). */
     let sogliaProgetti = -1;
     let inSosta = false;
-    let sostaDaAvviare = false;
+    let sostaPendente = false;
     let timerSosta = 0;
     /* La posizione viene tenuta QUI, con i decimali, e non riletta da
        window.scrollY: il browser la arrotonda al pixel, e sul finale —
@@ -70,21 +69,25 @@ export default function ScorrimentoFluido() {
     const passo = () => {
       corrente += (arrivo - corrente) * AVVICINAMENTO;
 
-      /* Sotto il mezzo pixel si chiude: continuare significherebbe tenere
-         vivo un ciclo per fotogramma per un movimento che nessuno vede,
-         con la ventola che gira per niente. */
-      const finita = Math.abs(arrivo - corrente) < 0.5;
-      if (finita) corrente = arrivo;
-
-      /* Appena la pagina è arrivata ai progetti parte il conto alla
-         rovescia della sosta: la rotella resta ferma finché non scade. */
-      if (sostaDaAvviare && Math.abs(arrivo - corrente) < 2) {
-        sostaDaAvviare = false;
+      /* Arrivata alla soglia dei progetti la corsa si chiude lì: la pagina
+         si ferma sulla soglia, senza rallentare prima, e la rotella tace
+         per un fotogramma. */
+      if (sogliaProgetti >= 0 && sostaPendente && corrente >= sogliaProgetti) {
+        sostaPendente = false;
+        arrivo = sogliaProgetti;
+        corrente = sogliaProgetti;
+        inSosta = true;
         window.clearTimeout(timerSosta);
         timerSosta = window.setTimeout(() => {
           inSosta = false;
         }, SOSTA_PROGETTI_MS);
       }
+
+      /* Sotto il mezzo pixel si chiude: continuare significherebbe tenere
+         vivo un ciclo per fotogramma per un movimento che nessuno vede,
+         con la ventola che gira per niente. */
+      const finita = Math.abs(arrivo - corrente) < 0.5;
+      if (finita) corrente = arrivo;
 
       nostro = true;
       window.scrollTo(0, corrente);
@@ -130,20 +133,17 @@ export default function ScorrimentoFluido() {
       if (inSosta) return;
 
       const scatto = Math.min(massimo, Math.max(0, arrivo + e.deltaY));
-      /* Scendendo, appena lo scatto supera l'inizio dei progetti il
-         bersaglio viene fermato lì e la rotella resta bloccata un attimo. */
+      /* Scendendo, lo scatto che supera l'inizio dei progetti segna la
+         sosta: la pagina ci si ferma appena arriva. */
       if (
         sogliaProgetti >= 0 &&
         e.deltaY > 0 &&
         arrivo < sogliaProgetti &&
         scatto >= sogliaProgetti
       ) {
-        arrivo = sogliaProgetti;
-        inSosta = true;
-        sostaDaAvviare = true;
-      } else {
-        arrivo = scatto;
+        sostaPendente = true;
       }
+      arrivo = scatto;
       avvia();
     };
 
@@ -160,6 +160,7 @@ export default function ScorrimentoFluido() {
       if (!nostro && !inCorsa) {
         arrivo = window.scrollY;
         corrente = arrivo;
+        sostaPendente = false;
       }
     };
 
