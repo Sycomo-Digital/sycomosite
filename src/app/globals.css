@@ -2653,6 +2653,15 @@ body::after {
   justify-content: center;
 }
 
+/* Le foto dell'album non si trascinano da sole: il trascinamento sposta
+   sempre le schede, anche quando parte da un'immagine. */
+.alb-card img,
+.alb-mobile-card img {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Quando c'è la foto del sito vero prende il posto del mockup: stessa cornice,
    ma intera, senza tagli — il browser disegnato serviva proprio a fingere. */
 .alb-card-shot {

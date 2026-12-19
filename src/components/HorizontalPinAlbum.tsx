@@ -674,6 +674,7 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
         {/* Palcoscenico del nastro orizzontale con touch & mouse direct drag */}
         <div
           className="alb-pin-stage"
+          onDragStart={(e) => e.preventDefault()}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -829,7 +830,14 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
                           ) : s.src ? (
                             /* Il sito vero al posto del finto browser */
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img className="alb-card-shot" src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                            <img
+                              className="alb-card-shot"
+                              src={s.src}
+                              alt={s.alt}
+                              loading="lazy"
+                              decoding="async"
+                              draggable={false}
+                            />
                           ) : (
                           /* Digital Browser / App Mockup */
                           <div className="alb-preview-device alb-preview-device--digital">

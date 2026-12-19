@@ -60,6 +60,7 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
               className={`alb-mobile-card mobile-card alb-card${s.sito ? " alb-card--link" : ""}`}
               data-mobile-card="true"
               onClick={apriScheda}
+              onDragStart={(e) => e.preventDefault()}
             >
               {/* Colonna Sinistra (~105-115px): Anteprima visuale / Mockup Liquid-Glass */}
               <div
@@ -73,6 +74,7 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
                     alt={s.alt}
                     className="alb-m-thumb-img"
                     loading="lazy"
+                    draggable={false}
                   />
                 ) : cardIsDigital ? (
                   <div className="alb-m-mockup alb-m-mockup--digital">
@@ -158,6 +160,7 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
                           alt={s.testoLink ?? "Google Play"}
                           loading="lazy"
                           decoding="async"
+                          draggable={false}
                         />
                       </a>
                     ) : (
