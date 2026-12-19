@@ -744,9 +744,27 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
                       </p>
 
                       {/* Il sito è online: un pulsante vero lo apre, stesso
-                          bottone della hero ma in scala da scheda. */}
-                      {isDigital && s.sito && (
-                        <a
+                          bottone della hero ma in scala da scheda. Per le app
+                          dello store c'è il badge Google Play. */}
+                      {isDigital && s.sito &&
+                        (s.badgeStore ? (
+                          <a
+                            className="alb-card-store"
+                            href={s.sito}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={s.badgeStore}
+                              alt={s.testoLink ?? "Google Play"}
+                              loading="lazy"
+                              decoding="async"
+                              draggable={false}
+                            />
+                          </a>
+                        ) : (
+                          <a
                           className="hero-action alb-card-cta"
                           href={s.sito}
                           target="_blank"
@@ -763,7 +781,7 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
                             {frecciaAlbum()}
                           </span>
                         </a>
-                      )}
+                        ))}
 
                       {!isDigital && s.ruolo && (
                         <div className="alb-card-role">

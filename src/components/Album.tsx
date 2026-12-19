@@ -9,6 +9,8 @@ export type Scatto = {
   sito?: string;
   /* Testo del pulsante, quando il link non porta a un sito (es. allo store). */
   testoLink?: string;
+  /* Badge dello store al posto del pulsante testuale, quando c'è. */
+  badgeStore?: string;
   /* Più schermate nella stessa scheda, una sopra l'altra: serve quando il
      prodotto ha due lati, chi prenota e chi gestisce. */
   immagini?: string[];
@@ -136,6 +138,7 @@ export const SCATTI_DIGITAL: Scatto[] = [
     src: `${BASE_PATH}/portfolio/dueby.webp`,
     sito: "https://play.google.com/store/apps/details?id=com.dueby.app&pcampaignid=web_share",
     testoLink: "Apri su Google Play",
+    badgeStore: `${BASE_PATH}/portfolio/google-play-badge.webp`,
     didascalia: "Dueby · App Mobile Android",
     alt: "Applicazione Android per il tracciamento di scadenze e documenti",
     daFare: "schermate dell'app in mano su telefono vero",

@@ -5059,6 +5059,8 @@ body::after {
 .alb-pin-track.invisible .alb-pin-cta,
 .alb-pin-track--fuori .alb-card-cta,
 .alb-pin-track.invisible .alb-card-cta,
+.alb-pin-track--fuori .alb-card-store,
+.alb-pin-track.invisible .alb-card-store,
 .alb-pin-track--fuori .alb-shots-nav,
 .alb-pin-track.invisible .alb-shots-nav {
   display: none;
@@ -5157,6 +5159,42 @@ body::after {
 /* La scheda con un sito online si apre cliccandola in qualsiasi punto. */
 .alb-card--link {
   cursor: pointer;
+}
+/* Badge Google Play sotto il testo della scheda: stesso posto del pulsante,
+   senza bordi aggiuntivi perché il badge è già un tasto intero. */
+.alb-card-store {
+  align-self: flex-start;
+  display: inline-flex;
+  margin-top: 4px;
+  border-radius: 11px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.alb-card-store img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+.alb-card-store:hover {
+  transform: translateY(-2px);
+}
+.alb-card-store:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+/* Su telefono il badge sta sotto la descrizione, in larghezza da colonna. */
+.alb-m-card-store {
+  display: inline-flex;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+.alb-m-card-store img {
+  display: block;
+  height: 38px;
+  width: auto;
+}
+.alb-m-card-store:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 /* Nella scheda il sito vero si apre con lo stesso pulsante della hero, in
    scala più piccola: deve stare in una colonna di testo senza fare da

@@ -144,8 +144,24 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
                   )}
 
                   {/* Stesso pulsante della scheda desktop, misura da tasca */}
-                  {s.sito && (
-                    <a
+                  {s.sito &&
+                    (s.badgeStore ? (
+                      <a
+                        className="alb-m-card-store"
+                        href={s.sito}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={s.badgeStore}
+                          alt={s.testoLink ?? "Google Play"}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </a>
+                    ) : (
+                      <a
                       className="hero-action alb-m-card-cta"
                       href={s.sito}
                       target="_blank"
@@ -159,7 +175,7 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
                         {freccia()}
                       </span>
                     </a>
-                  )}
+                    ))}
                 </div>
               </div>
             </article>
