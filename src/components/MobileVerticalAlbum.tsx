@@ -47,11 +47,19 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
           const primaryMetric = cardIsDigital ? "" : s.metriche?.[0] || "";
           const metricShort = primaryMetric.split(" ")[0] || "";
 
+          /* Cliccare la scheda apre lo stesso link del pulsante. */
+          const apriScheda = (e: React.MouseEvent<HTMLElement>) => {
+            if (!s.sito) return;
+            if ((e.target as HTMLElement).closest("a, button, input")) return;
+            window.open(s.sito, "_blank", "noopener,noreferrer");
+          };
+
           return (
             <article
               key={s.didascalia}
-              className="alb-mobile-card mobile-card alb-card"
+              className={`alb-mobile-card mobile-card alb-card${s.sito ? " alb-card--link" : ""}`}
               data-mobile-card="true"
+              onClick={apriScheda}
             >
               {/* Colonna Sinistra (~105-115px): Anteprima visuale / Mockup Liquid-Glass */}
               <div
@@ -143,7 +151,9 @@ export default function MobileVerticalAlbum({ titolo, scatti }: Props) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span className="hero-action__text">Visita il sito</span>
+                      <span className="hero-action__text">
+                        {s.testoLink ?? "Visita il sito"}
+                      </span>
                       <span className="hero-action__circle" aria-hidden="true" />
                       <span className="hero-action__arrow hero-action__arrow--exit">
                         {freccia()}

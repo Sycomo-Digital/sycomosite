@@ -4,9 +4,11 @@ import MobileVerticalAlbum from "./MobileVerticalAlbum";
 
 export type Scatto = {
   src: string | null;
-  /* Indirizzo del sito vero, quando è online: nella scheda diventa il
-     pulsante che lo apre in una scheda nuova. */
+  /* Indirizzo del sito vero, quando è online: la scheda si apre da lì,
+     con il pulsante o cliccando la scheda stessa. */
   sito?: string;
+  /* Testo del pulsante, quando il link non porta a un sito (es. allo store). */
+  testoLink?: string;
   /* Più schermate nella stessa scheda, una sopra l'altra: serve quando il
      prodotto ha due lati, chi prenota e chi gestisce. */
   immagini?: string[];
@@ -132,6 +134,8 @@ export const SCATTI_DIGITAL: Scatto[] = [
   },
   {
     src: `${BASE_PATH}/portfolio/dueby.webp`,
+    sito: "https://play.google.com/store/apps/details?id=com.dueby.app&pcampaignid=web_share",
+    testoLink: "Apri su Google Play",
     didascalia: "Dueby · App Mobile Android",
     alt: "Applicazione Android per il tracciamento di scadenze e documenti",
     daFare: "schermate dell'app in mano su telefono vero",

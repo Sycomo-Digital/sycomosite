@@ -5154,6 +5154,10 @@ body::after {
 .hero-action.alb-pin-cta--prev:disabled:hover .hero-action__arrow--enter {
   transform: translateX(58px);
 }
+/* La scheda con un sito online si apre cliccandola in qualsiasi punto. */
+.alb-card--link {
+  cursor: pointer;
+}
 /* Nella scheda il sito vero si apre con lo stesso pulsante della hero, in
    scala più piccola: deve stare in una colonna di testo senza fare da
    secondo titolo. Frecce e testo rientrano di qualche pixel perché il

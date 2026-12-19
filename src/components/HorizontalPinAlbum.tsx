@@ -178,7 +178,8 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
     isAnimating: false,
   });
 
-  // Tracciamento distanza di trascinamento per evitare click spuri durante lo swipe
+  // Dopo un trascinamento il click che segue non deve aprire il sito della scheda
+  const suppressClickRef = useRef(false);
 
   // Gesto di trascinamento / swipe touch diretto
   const dragRef = useRef<{
@@ -509,6 +510,7 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
     if ((e.target as HTMLElement).closest("button, a, input")) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
 
+    suppressClickRef.current = false;
     dragRef.current = {
       isDown: true,
       startX: e.clientX,
@@ -566,6 +568,7 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
     }
 
     const wasDragging = drag.isDraggingHorizontal;
+    if (wasDragging) suppressClickRef.current = true;
     drag.isDown = false;
     drag.isDraggingHorizontal = false;
     drag.pointerId = null;
@@ -588,6 +591,20 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
       }
       goToCard(closestIdx);
     }
+  };
+
+  /* Cliccare la scheda apre lo stesso link del pulsante. Il trascinamento e
+     i tasti interni (frecce, pulsante) restano dove sono. */
+  const handleCardClick = (e: React.MouseEvent<HTMLElement>, idx: number) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    const sito = scatti[idx]?.sito;
+    if (!sito) return;
+    if ((e.target as HTMLElement).closest("a, button, input")) return;
+    if (window.getSelection()?.toString()) return;
+    window.open(sito, "_blank", "noopener,noreferrer");
   };
 
   // Micro-interazione 3D Tilt su hover (zero re-render React, pilotato via proprietà CSS native)
@@ -690,7 +707,8 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
                     cardRefs.current[idx] = el;
                   }}
                   data-desktop-card="true"
-                  className={`alb-card ${isActive ? "alb-card--active" : ""}`}
+                  className={`alb-card ${isActive ? "alb-card--active" : ""}${isDigital && s.sito ? " alb-card--link" : ""}`}
+                  onClick={(e) => handleCardClick(e, idx)}
                   onMouseMove={(e) => handleCardMouseMove(e, idx)}
                   onMouseLeave={() => handleCardMouseLeave(idx)}
                 >
@@ -737,7 +755,9 @@ export default function HorizontalPinAlbum({ titolo, scatti }: Props) {
                           <span className="hero-action__arrow hero-action__arrow--enter">
                             {frecciaAlbum()}
                           </span>
-                          <span className="hero-action__text">Visita il sito</span>
+                          <span className="hero-action__text">
+                            {s.testoLink ?? "Visita il sito"}
+                          </span>
                           <span className="hero-action__circle" aria-hidden="true" />
                           <span className="hero-action__arrow hero-action__arrow--exit">
                             {frecciaAlbum()}
