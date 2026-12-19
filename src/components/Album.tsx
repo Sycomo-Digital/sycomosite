@@ -131,7 +131,7 @@ export const SCATTI_DIGITAL: Scatto[] = [
       "Una pagina che dice subito dove siamo, quando siamo aperti e come scriverci: chi arriva dal telefono trova indirizzo, orari e un messaggio WhatsApp già pronto, senza moduli da compilare.",
   },
   {
-    src: null,
+    src: `${BASE_PATH}/portfolio/dueby.webp`,
     didascalia: "Dueby · App Mobile Android",
     alt: "Applicazione Android per il tracciamento di scadenze e documenti",
     daFare: "schermate dell'app in mano su telefono vero",
