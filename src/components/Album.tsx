@@ -158,26 +158,26 @@ export const SCATTI_DIGITAL: Scatto[] = [
       "Tracciamento intelligente di bollette, revisioni auto e documenti di famiglia. Promemoria contestuali prima della scadenza, archivio crittografato sul dispositivo e sincronizzazione sicura.",
   },
   {
-    src: null,
-    didascalia: "Demo Ristorante · Menù & Tavoli",
-    alt: "Web app con menù digitale interattivo e prenotazione WhatsApp",
-    daFare: "anteprima del menù interattivo aperto da QR code",
-    cliente: "Osteria Contemporanea Astigiana",
-    categoria: "Web App Interattiva & QR Experience",
-    anno: "2024",
-    ruolo: "Design di Esperienza & Frontend Interattivo",
-    stato: "Showcase Dal Vivo",
-    /* È una demo: nessun cliente, quindi nessun risultato da vantare.
-       Si elenca solo quello che fa. */
-    metriche: ["Apertura da QR Code", "Filtro Allergeni", "Comande su WhatsApp"],
+    src: `${BASE_PATH}/portfolio/mouse-control-center.webp`,
+    sito: "https://ggcorra.github.io/Sycomopse/",
+    didascalia: "Mouse Control Center · App per Windows e Linux",
+    alt: "Applicazione desktop Mouse Control Center con le impostazioni del sensore del mouse Razer Viper V3 Pro a 1600 DPI",
+    daFare: "schermata dell'app con le impostazioni del mouse",
+    cliente: "Mouse Control Center",
+    categoria: "Applicazione Desktop · Windows & Linux",
+    anno: "2026",
+    ruolo: "Interfaccia Desktop, Gestione Dispositivi & Aggiornamenti",
+    stato: "In Produzione · v2.3.1",
+    /* Il sito dichiara questi numeri: si riportano uguali. */
+    metriche: ["385 Mouse Supportati", "74 Marche", "Profilo Salvato in Automatico"],
     specifiche: [
-      "Progressive Web App Installabile",
-      "Micro-interazioni 60fps",
-      "Comande WhatsApp al Tavolo",
-      "Pannello Carta Vini Istantaneo",
+      "Sensore da 100 a 44.000 DPI",
+      "Polling fino a 8000 Hz secondo il modello",
+      "Macro, Autoclicker e Profili",
+      "Windows 10/11 a 64 bit e Linux",
     ],
     descrizione:
-      "Basta PDF pesanti e illeggibili con zoom a due dita. Un menù digitale ultra-rapido, con foto nitide, abbinamenti vino consigliati e invio comande al personale o direttamente su WhatsApp.",
+      "Un pannello solo per il mouse: DPI, polling, tasti rimappati, macro, autoclicker, batteria e tasti magnetici. 385 modelli di 74 marche, con profili salvati in automatico; gratis per Windows e Linux.",
   },
   {
     src: `${BASE_PATH}/portfolio/atelier-nove.webp`,
