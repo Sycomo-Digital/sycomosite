@@ -27,89 +27,6 @@ export type Scatto = {
   stato?: string;
 };
 
-export const SCATTI_HARDWARE: Scatto[] = [
-  {
-    src: null,
-    didascalia: "Per Marco, che ci gioca",
-    alt: "Computer da gioco montato per un cliente ad Asti",
-    daFare: "la macchina di tre quarti, pannello aperto",
-    cliente: "Marco V. · Sim Racing & Competitivo",
-    categoria: "PC Gaming Estremo · 1440p & 4K",
-    anno: "2024",
-    ruolo: "Selezione Componenti, Cablaggio & Undervolt Termico",
-    stato: "Consegnato & Operativo",
-    metriche: ["64°C Max Sotto Carico", "0 dB Silenzio Idle", "240+ FPS Stabili"],
-    specifiche: [
-      "Ryzen 7 7800X3D + RTX 4080 Super",
-      "Pasta Kryonaut Extreme",
-      "Pressione Positiva Antipolvere",
-      "Stress Test OCCT 24h Pass",
-    ],
-    descrizione:
-      "Costruito per sessioni competitive e simulatori di guida: zero rumore molesto delle ventole, temperature glaciali anche ad agosto e gestione cavi millimetrica a scomparsa sul retro.",
-  },
-  {
-    src: null,
-    didascalia: "Per uno studio di montaggio",
-    alt: "Postazione da montaggio video montata per uno studio",
-    daFare: "la postazione accesa sulla scrivania",
-    cliente: "Atelier Audiovisivo Astigiano",
-    categoria: "Workstation Video 6K & Color Grading",
-    anno: "2024",
-    ruolo: "Architettura RAID NVMe, Tuning RAM & Acustica",
-    stato: "In Studio ad Asti",
-    metriche: ["Realtime 6K ProRes", "32 TB Ridondanza Raid", "Filtrazione Totale Polvere"],
-    specifiche: [
-      "64GB DDR5 6000MT/s Low-Latency",
-      "Raffreddamento Liquido 360mm",
-      "Pannelli Fonoassorbenti 4mm",
-      "Calibrazione Profilo DCI-P3",
-    ],
-    descrizione:
-      "Una workstation pensata per montatori e colorist che non possono tollerare interruzioni: esportazioni continue in background e storage ultra-rapido da oltre 7000 MB/s senza surriscaldare.",
-  },
-  {
-    src: null,
-    didascalia: "Il primo computer di Sara",
-    alt: "Computer da studio montato per una studentessa",
-    daFare: "il computer consegnato, pronto all'uso",
-    cliente: "Sara M. · Ingegneria & CAD",
-    categoria: "Desktop da Studio & Calcolo Tecnico",
-    anno: "2024",
-    ruolo: "Ottimizzazione Budget & Espandibilità 5+ Anni",
-    stato: "Consegnato Chiavi in Mano",
-    metriche: ["Miglior Euro/Prestazioni", "< 8s Avvio Windows", "Garanzia Estesa 10 Anni"],
-    specifiche: [
-      "Alimentatore Gold ATX 3.0",
-      "Chassis Compatto High-Airflow",
-      "Doppio Backup Automatico",
-      "BIOS Ottimizzato su Misura",
-    ],
-    descrizione:
-      "La prima macchina da lavoro seria: selezione calibrata al centesimo per garantire reattività con software di modellazione 3D e calcolo senza spendere soldi in luci inutili o marchi gonfiati.",
-  },
-  {
-    src: null,
-    didascalia: "Rimesso a nuovo, non ricomprato",
-    alt: "Computer di qualche anno dopo pulizia e sostituzione componenti",
-    daFare: "prima e dopo: la ventola piena di polvere e pulita",
-    cliente: "Studio Commercialista Locale",
-    categoria: "Rigenerazione Termica & Clone NVMe",
-    anno: "2024",
-    ruolo: "Pulizia Approfondita, Delid & Upgrade SSD",
-    stato: "Rigenerato con Garanzia",
-    metriche: ["-28°C Abbattimento Termico", "Zero Ronzio Meccanico", "+350% Reattività"],
-    specifiche: [
-      "Smontaggio Camera Pulita",
-      "Pad Termici Nuovi ad Alta Conducibilità",
-      "Clonazione Dati 1:1 NVMe M.2",
-      "Licenze e Archivi Intatti",
-    ],
-    descrizione:
-      "Dato per spacciato a causa di blocchi e surriscaldamento: ripulito da cima a fondo, nuova pasta termica, SSD moderno e ottimizzazione software. Ora è più veloce di quando è uscito dal negozio.",
-  },
-];
-
 export const SCATTI_DIGITAL: Scatto[] = [
   {
     src: `${BASE_PATH}/portfolio/studio-fisiomed-asti.webp`,
@@ -229,12 +146,12 @@ export const SCATTI_DIGITAL: Scatto[] = [
 
 type Props = {
   titolo?: [string, string];
-  scatti?: Scatto[];
+  scatti: Scatto[];
 };
 
 export default function Album({
   titolo = ["Qualche macchina", "che abbiamo montato"],
-  scatti = SCATTI_HARDWARE,
+  scatti,
 }: Props) {
   return (
     <>

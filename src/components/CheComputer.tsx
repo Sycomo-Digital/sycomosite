@@ -80,6 +80,8 @@ type Props = {
   accento?: string;
   className?: string;
   mostraAzioni?: boolean;
+  /* Da spegnere sulle pagine senza album: il pulsante non porterebbe a nulla. */
+  mostraLavori?: boolean;
 };
 
 export default function CheComputer({
@@ -89,6 +91,7 @@ export default function CheComputer({
   accento = "Al prezzo migliore",
   className = "",
   mostraAzioni = false,
+  mostraLavori = true,
 }: Props) {
   const paroleTitolo = titolo.trim().split(/\s+/);
   const contaParole = (testo: string) =>
@@ -222,16 +225,20 @@ export default function CheComputer({
               deve attraversare tutta la pagina per scriverci. */}
           <HeroAction className="hero-action--parliamone" href="#contatti" label="Parliamone" />
           <HeroAction href="#servizi" label="Servizi" />
-          <HeroAction
-            className="hero-action--lavori-desktop"
-            href="#lavori-desktop"
-            label="I nostri lavori"
-          />
-          <HeroAction
-            className="hero-action--lavori-mobile"
-            href="#lavori-mobile"
-            label="I nostri lavori"
-          />
+          {mostraLavori && (
+            <>
+              <HeroAction
+                className="hero-action--lavori-desktop"
+                href="#lavori-desktop"
+                label="I nostri lavori"
+              />
+              <HeroAction
+                className="hero-action--lavori-mobile"
+                href="#lavori-mobile"
+                label="I nostri lavori"
+              />
+            </>
+          )}
         </div>
       )}
     </section>

@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import ScrollDirector from "@/components/ScrollDirector";
 import SottoLogo from "@/components/SottoLogo";
 import CheComputer from "@/components/CheComputer";
-import Album from "@/components/Album";
 import Domande from "@/components/Domande";
 import DiagonalKaomojiBackground from "@/components/DiagonalKaomojiBackground";
 import { NOME, EMAIL, CITTA, urlSito } from "@/lib/sito";
@@ -93,9 +92,9 @@ export default function PcSuMisura() {
       <SottoLogo />
 
       <main>
-        <CheComputer className="uso--centrato" mostraAzioni />
+        <CheComputer className="uso--centrato" mostraAzioni mostraLavori={false} />
         <DueMestieri />
-        <Album />
+        {/* Niente album finché non ci sono foto e dati veri dei computer montati. */}
         <Domande />
         <Contatti
           titolo={["Diteci", "cosa vi serve"]}
